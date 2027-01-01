@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Año Nuevo 2027, Kassy ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Respaldo por si el navegador tarda en cargar styles.css */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #030612;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body style="background-color:#030612; margin:0; overflow:hidden;">
+  <!-- Foto de fondo de Kassy (asegúrate de guardarla como kassy_fondo_2027.jpg en la misma carpeta) -->
+  <div class="photo-bg"></div>
+  <!-- Capa degradada nocturna para dar contraste a los fuegos artificiales -->
+  <div class="night-overlay"></div>
+
+  <!-- Lienzo principal de la animación 2027 -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Controles minimalistas flotantes -->
+  <div class="controls-bar">
+    <button id="btnReplay" class="control-btn" title="Repetir cuenta regresiva" aria-label="Repetir animación">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Repetir</span>
+    </button>
+    <button id="btnMusic" class="control-btn" title="Activar o pausar música" aria-label="Activar o pausar música">
+      <span id="musicIcon">🔇</span>
+    </button>
+  </div>
+
+  <!-- Dedicatoria inferior -->
+  <div class="dedication">
+    <span><strong class="gold"></strong>Que el 2027 te traiga mucha paz y bendiciones ✨</span>
+  </div>
+
+  <!-- Opcional: si quieres poner tu propia canción MP3, guárdala como musica_2027.mp3 -->
+  <audio id="bgMusic" src="musica_2027.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

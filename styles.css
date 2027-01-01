@@ -1,0 +1,134 @@
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+background-color: #030612;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+color: #ffffff;
+user-select: none;
+}
+
+/* Foto de fondo de Kassy (inicia oculta en opacity: 0) */
+.photo-bg {
+position: fixed;
+inset: 0;
+background-image: url('kassy_fondo_2027.jpg');
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center 45%;
+opacity: 0;
+transform: scale(1.03);
+filter: blur(0.3px) brightness(0.88) contrast(1.06);
+pointer-events: none;
+z-index: 0;
+transition: opacity 1.8s ease-out, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clase agregada por JavaScript cuando explota el primer juego pirotécnico */
+.photo-bg.visible {
+opacity: 0.68;
+transform: scale(1);
+}
+
+/* Degradado nocturno azul profundo para resaltar los fuegos artificiales */
+.night-overlay {
+position: fixed;
+inset: 0;
+background: radial-gradient(
+circle at 50% 38%,
+rgba(10, 22, 54, 0.35) 0%,
+rgba(4, 9, 24, 0.68) 58%,
+rgba(2, 5, 14, 0.90) 100%
+);
+pointer-events: none;
+z-index: 1;
+}
+
+/* Lienzo principal de partículas */
+#canvas {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+display: block;
+z-index: 2;
+touch-action: none;
+}
+
+/* Barra de controles flotante superior derecha */
+.controls-bar {
+position: fixed;
+top: 16px;
+right: 16px;
+z-index: 10;
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 6px;
+border-radius: 999px;
+background: rgba(8, 14, 30, 0.65);
+border: 1px solid rgba(255, 255, 255, 0.14);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+
+.control-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+padding: 7px 12px;
+border-radius: 999px;
+border: 1px solid transparent;
+background: transparent;
+color: rgba(255, 255, 255, 0.88);
+font-family: inherit;
+font-size: 12px;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+background: rgba(255, 255, 255, 0.1);
+color: #ffffff;
+}
+
+.control-btn.active {
+background: rgba(255, 209, 102, 0.22);
+border-color: rgba(255, 209, 102, 0.5);
+color: #ffd166;
+}
+
+.control-btn svg {
+width: 14px;
+height: 14px;
+}
+
+/* Dedicatoria inferior */
+.dedication {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 20px;
+z-index: 10;
+text-align: center;
+padding: 0 18px;
+font-size: clamp(12px, 3vw, 14px);
+color: rgba(255, 255, 255, 0.84);
+letter-spacing: 0.02em;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+pointer-events: none;
+}
+
+.gold {
+color: #ffd166;
+font-weight: 600;
+}
